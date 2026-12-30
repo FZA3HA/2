@@ -6,9 +6,9 @@ import { reducedMotion } from '../lib/motion';
 
 const SESSION_KEY = 'fza-intro-seen';
 const BOOT_LINES = [
-  'FZA3HA // FIELD INSTRUMENT',
-  'SIGNAL LATTICE ....... ONLINE',
-  'CALIBRATING STATIONS .. 04',
+  'FZA3HA // APERTURE',
+  'OPENING APERTURE ..... ONLINE',
+  'CALIBRATING WORLDS ... 04',
   'READY.',
 ];
 const GLYPHS = '01/#+×=—·FZA3H';
@@ -41,7 +41,7 @@ export function Intro() {
         if (index === BOOT_LINES.length - 1) setArmed(true);
       }, 350 + index * 420),
     );
-    const auto = window.setTimeout(() => dismiss(), 2400);
+    const auto = window.setTimeout(() => dismiss(), 1800);
     return () => {
       timers.forEach((timer) => window.clearTimeout(timer));
       window.clearTimeout(auto);
@@ -88,9 +88,10 @@ export function Intro() {
     <section
       className={`intro${state === 'leaving' ? ' intro--leaving' : ''}`}
       aria-label="Intro"
+      onClick={dismiss}
     >
       <div className="intro__top mono">
-        <span>FZA3HA // FIELD INSTRUMENT</span>
+        <span>FZA3HA // APERTURE</span>
         <span>{pick(site.availability)}</span>
       </div>
 
@@ -120,7 +121,7 @@ export function Intro() {
       </div>
 
       <div className="intro__foot mono">
-        <span>SIGNAL FIELD · NIGHT PROTOCOL</span>
+        <span>APERTURE · NIGHT PROTOCOL</span>
         <span>AR / EN</span>
       </div>
     </section>

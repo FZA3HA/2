@@ -6,7 +6,7 @@ import { asset } from '../../lib/assets';
 import { CaseLinks, LinkKindIcon, OrPending, Paragraphs } from './parts';
 
 /**
- * FZA3HA Imsakiyah — a Ramadan night layout:
+ * Imsakiyah — a Ramadan night layout:
  * crescent hero, arch-framed builds (Full + Lite), then the story blocks.
  */
 export function ImsakiyahCase({ project }: { project: Project }) {

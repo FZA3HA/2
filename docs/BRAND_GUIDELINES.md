@@ -1,6 +1,7 @@
 # FZA3HA — Brand Guidelines
 
-> الهوية البصرية v4.0: **Instrument** — جهاز إشارة داكن؛ فحم أوبسيديان، نص طبشوري، وإشارة جمرية واحدة. مستوحاة من الـPrototype المعتمد 0.1 (THE INSTRUMENT + افتتاحية THE STATION).
+> الهوية البصرية v5.0: **APERTURE** — العلامة كفتحة عدسة على عوالم المشاريع.
+> Dark-first دائمًا: أرضية أوبسيديان، نص طبشوري، إشارة جمرية واحدة، وكل عالم له مادته ودرجاته الداكنة.
 > المصدر الفعلي للألوان والخطوط: `src/styles/tokens.css`.
 
 ## 1. الأساس
@@ -9,119 +10,105 @@
 | --- | --- |
 | Brand Name | FZA3HA |
 | Professional Title | SOFTWARE ENGINEER (مهندس برمجيات) |
-| Identity | **Instrument** |
-| Personality | Architectural + Editorial + Technical |
-| Atmosphere | Obsidian console / chalk readouts / one ember signal |
-| Typography | Space Grotesk + Reem Kufi (display) · IBM Plex Sans Arabic (body) · IBM Plex Mono (technical) |
+| Identity | **APERTURE** |
+| Personality | Cinematic + Editorial + Technical |
+| Atmosphere | Obsidian / chalk / one ember signal / material worlds |
+| Typography | Fraunces + Amiri (display) · IBM Plex Sans Arabic (body) · IBM Plex Mono (technical) |
 
 ## 2. الفكرة
 
-FZA3HA = "فزاعة" — إشارة تقف في الحقل. في هوية Instrument الموقع نفسه بقى **جهاز إشارة**:
+FZA3HA = "فزاعة" — علامة تقف في الحقل كإشارة. في APERTURE العلامة الدائرية أصبحت **فتحة عدسة**: حلقة مادية في فراغ سينمائي، وكل مشروع **عالم** يُرى من خلالها بمادة مختلفة (كروم سائل، بورسلين جراحي، حرير نحاسي، زجاج زمردي). الفهرس ست محطات: 01–04 المشاريع · 05 المشغّل · 06 الإرسال.
 
-- **الحقل (Canvas):** شبكة خطية ثلاثية الأبعاد (إسقاط منظوري على Canvas 2D) بتدور وبتتموج؛ المؤشر بيضبط الطور والاتساع، وكل محطة ليها توقيع إشارة مختلف. الكانفاس مش خلفية متحركة — هو وسيلة التفاعل والمعنى.
-- **القراءة (Readout):** التليمتري (FREQ / PHASE / AMP) مشتقة من نفس حالة الإشارة، مش أرقام مزخرفة.
-- **المقياس (Dial):** التنقل بين المشاريع والتواصل عبر مقياس ترددات مرقّم (01–04 + 00) — مش Navbar تقليدي ولا كروت مشاريع.
-- **الهندسة:** شبكة خطوط معمارية، حواف مستقيمة، Inye readouts، وترقيم صريح.
+- التكوين: مساحات سلبية ضخمة، حلقة واحدة كمرساة، تباين مقاييس حاد (كابشن مونو صغير مقابل عنوان سيريف عملاق).
+- المادة: كل عالم له خامته وضوءه وحركته، لكن نفس العلامة ونفس النظام الطباعي.
+- الحركة: انتقالات «عدسة» (iris)، عمق وبارالاكس، وتفاعل مباشر مع المؤشر/اللمس.
 
 ## 3. اللوجو
 
 - **المصدر الرسمي:** `public/logo/emblem.webp` + `public/logo/emblem-256.webp`.
-- **قاعدة:** لا تتغيّر هوية اللوجو (لا إعادة رسم، لا قص، لا تدوير، لا إعادة تلوين، لا تمطيط، لا تحويل لشكل بيضاوي).
+- **قاعدة:** لا تتغيّر هوية اللوجو (لا إعادة رسم، لا قص، لا تدوير، لا إعادة تلوين، لا تمطيط).
 - **العرض:** `object-fit: contain` دائمًا داخل فريم/مساحة حماية.
-- **الاستخدام:** Instrument (بلاتة دائرية بحلقات)، Nav، Footer، Intro، 404، وOG image.
+- **الاستخدام:** الـIntro، النافبار، الفوتر، 404، وOG image. في تجربة APERTURE الحلقة هي التعبير المكاني عن العلامة.
 
 ### Monogram & Favicon
 
-- `public/favicon.svg` (خلفية `#070a09` + ring `#1b231e`) و`public/monogram.svg` (ring `#1b231e`/`#121915`).
-- شكل المونوجرام الفضي محفوظ؛ الخلفية والحلقات على التوكنز الجديدة.
+- `public/favicon.svg` و`public/monogram.svg` — شكل المونوجرام الفضي محفوظ، والخلفية/الحلقات على توكنز الهوية.
 - للفافيكون والـplaceholder فقط.
 
 ### Social Preview
 
-- `public/og.jpg` — 1200×630، كارت Instrument (Space Grotesk + Plex Mono + الإشارة الجمرية + الشعار + شبكة الإشارة).
+- `public/og.jpg` — 1200×630 بهوية APERTURE.
 
 ## 4. الألوان
 
-### الأسطح (Obsidian)
+### الأساس (Dark-first)
 
 | Token | القيمة | الاستخدام |
 | --- | --- | --- |
-| `--void` | `#050706` | أعمق خلفية |
-| `--ink` | `#070a09` | خلفية الصفحة |
-| `--ink-2` | `#0c110f` | أسطح/كروت |
-| `--ink-3` | `#121915` | أسطح مرتفعة/hover |
-| `--ink-4` | `#1b231e` | حدود داخلية/عمق |
-| `--paper` | `#050706` | خلفية إطارات الصور |
-
-### النص (Chalk)
-
-| Token | القيمة |
-| --- | --- |
-| `--chalk` | `#e8e4d8` |
-| `--chalk-soft` | `#c3c0b3` |
-| `--muted` | `#8f978e` |
-| `--dim` | `#838b82` |
-
-### الإشارة (واحدة فقط)
-
-| Token | القيمة | الاستخدام |
-| --- | --- | --- |
-| `--beacon` | `#ff5c33` | الجمرة: الأرقام، الودجت النشط، الأزرار الأساسية، خطوط الإشارة |
-| `--beacon-hover` | `#ff7a57` | hover |
-| `--beacon-deep` | `#a6361a` | عمق |
-| `--beacon-ink` | `#140a06` | النص فوق الإشارة |
-| `--beacon-soft` | `rgba(255,92,51,.12)` | خلفيات خفيفة |
-| `--beacon-faint` | `rgba(255,92,51,.05)` | لمحات |
-| `--beacon-line` | `rgba(255,92,51,.45)` | حدود الإشارة |
+| `--ink` / `--void` | `#060707` | خلفية الصفحة |
+| `--ink-2` | `#0a0b0b` | أسطح |
+| `--ink-3` | `#111413` | أسطح مرتفعة |
+| `--ink-4` | `#1a1e1c` | حدود داخلية/عمق |
+| `--paper` | `#040505` | خلفية الصور |
+| `--chalk` | `#ece6d8` | النص الأساسي |
+| `--chalk-soft` | `#cfc9ba` | نص ثانوي |
+| `--muted` | `#a9a496` | فقرات |
+| `--dim` | `#8a8579` | ليبلات صغيرة (AA) |
+| `--faint` | `#6f6b60` | زخرفي كبير فقط |
+| `--beacon` | `#ff4d2e` | الإشارة الجمرية: الأرقام، الأزرار، الحدود النشطة |
+| `--beacon-hover` | `#ff6a4f` | hover |
+| `--beacon-deep` | `#a32c18` | عمق |
+| `--beacon-ink` | `#140a06` | نص فوق الإشارة |
 | `--danger` | `#ff7a66` | أخطاء فقط |
 
-الشفافيات من قنوات `--ink-rgb` · `--chalk-rgb` · `--beacon-rgb` · `--beacon-deep-rgb`.
+### عوالم المشاريع (درجات داكنة متعددة)
 
-### الشيت المدخّن (ONE DENTAL LAB فقط)
+| العالم | الأسطح | المادة |
+| --- | --- | --- |
+| skyV | `#0f1418` → `#141b20` | Deep Steel Blue · Liquid Chrome |
+| ONE DENTAL LAB | `#16170f` → `#1d1e15` | Smoked Olive · Medical Porcelain |
+| Wedding Invitation | `#171112` → `#1e1517` | Deep Burgundy · Copper Rose |
+| FZA3HA Imsakiyah | `#0f1613` → `#141d19` | Midnight / Emerald Glass |
+| Operator | `#0a0b0b` | فراغ هادئ |
+| Transmission | `#0a0b0b` + جمرة | إشارة |
 
-`--sheet #12150f` · `--sheet-2 #181c14` · `--sheet-3 #0d100a` · `--sheet-ink #e8e4d8` · `--sheet-text #c9c6b9` · `--sheet-muted #a3a798` · `--sheet-dim #8d9283` · `--sheet-beacon #ff6a44`.
-
-### القواعد
-
-- **Dark-first إلزامي:** كل الخلفيات الأساسية داكنة (أوبسيديان/فحم/أخضر داكن/عنابي/برونزي مدخّن) — ممنوع أي اتجاه فاتح.
-- **إشارة واحدة فقط** لكل الموقع وكل الـCase Studies — مفيش accent لكل مشروع.
-- ممنوع أصفر ليموني/نيون، بنفسجي/وردي AI-style، توهجات أو gradients زخرفية.
+- كل الأسطح داكنة. ممنوع أي اتجاه فاتح.
+- ممنوع بنفسجي/وردي AI-style، نيون مبالغ، أسود-ذهبي تقليدي، أو توهجات ضخمة.
 - ممنوع HEX/RGBA ملوّن خارج `tokens.css` (مسموح `rgba(0,0,0,…)` للظلال و`#000` في masks).
-- أي نص ≥ AA على خلفيته (يُتحقق منه بـLighthouse).
 
 ## 5. الخطوط
 
 | الدور | الخط |
 | --- | --- |
-| Latin Display | **Space Grotesk** (400–700) |
-| Arabic Display | **Reem Kufi** (400–700) — عبر fallback في `--font-display` |
-| Arabic/Latin Body | **IBM Plex Sans Arabic** (300–700) |
-| Labels / Index / Meta / Code | **IBM Plex Mono** (400/500) |
+| Latin Display | **Fraunces** (Variable Serif، 100–900) |
+| Arabic Display | **Amiri** (عبر fallback في `--font-display`) |
+| Body | **IBM Plex Sans Arabic** |
+| Technical | **IBM Plex Mono** |
 
-- `--font-display: 'Space Grotesk', 'Reem Kufi', system-ui, sans-serif`
+- `--font-display: 'Fraunces', 'Amiri', Georgia, 'Times New Roman', serif`
 - `--font-body: 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', sans-serif`
 - `--font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Consolas, monospace`
-- العربي بلا `letter-spacing`، واللاتيني الكبير بتتبع سالب (`-0.03em` إلى `-0.055em`).
-- `--leading-display`: 1.3 للعربي · 1.04 للإنجليزي.
-- الميكرو-ليبلز المونو ≥ ~10px.
+- التوليفة اتاختارت بعد مقارنة بصرية فعلية (Fraunces/Amiri · Fraunces/Aref Ruqaa · Fraunces/Rakkas · Instrument Serif/Aref Ruqaa · Bodoni/Amiri).
+- العربي بلا `letter-spacing`، واللاتيني الكبير بتتبع سالب.
+- `--leading-display`: 1.36 للعربي · 1.02 للإنجليزي.
 
 ## 6. الأيقونات
 
-- **أيقونات البراند الرسمية** من `react-icons/fa6` عبر `SocialIcon.tsx`: GitHub · Instagram · LinkedIn · X · YouTube · Telegram · WhatsApp · Envelope + fallback `FaLink`.
-- **Lucide** للوظائف العامة فقط (أسهم، نسخ، ساعة، إرسال…).
-- زخرفي: `aria-hidden="true"` + `focusable="false"`؛ زر أيقونة فقط له `aria-label`.
+- أيقونات البراند الرسمية من `react-icons/fa6` عبر `src/components/SocialIcon.tsx` (GitHub · Instagram · LinkedIn · X · YouTube · Telegram · WhatsApp · Envelope + `FaLink` fallback).
+- Lucide للوظائف العامة فقط (أسهم، نسخ، إرسال، ساعة…).
+- الزخرفي `aria-hidden="true"` + `focusable="false"`.
 
 ## 7. الحركة والعمق
 
-- **Intro سينمائي:** ختم دائري بحلقة متقطعة وخط إشارة، كلمة FZA3HA بتتفكك وتتركب، boot log، شريط تقدّم، Skip وEnter. ≤ 2.5s (2.4s فعليًا)، مرة/جلسة، يتخطى مع Reduced Motion.
-- **حقل الإشارة:** دوران بطيء، موجات، وميض خفيف للجزيئات، وتتبّع للمؤشر؛ يتوقف عند Reduced Motion أو تبويب مخفي.
-- **Readout:** قفل النص عند تغيير المحطة (clip-path steps).
-- **Dial:** خط إشارة يتمدد على الجزء النشط.
-- مفيش مكتبة 3D ثقيلة: العمق عبر إسقاط 3D رياضي على Canvas 2D + CSS transforms.
+- **Intro سينمائي:** حلقة ترتسم + الشعار + كلمة FZA3HA بتتفكك وتتركب + boot log + Skip/Enter، ≤ 2.5s (2.4s)، مرة/جلسة، يتخطى مع Reduced Motion.
+- **حقل الإشارة:** شبكة 3D (أسطوانة دوارة) بإسقاط منظوري على Canvas، موجات، ومضات جمرية، تتبّع مؤشر، تتوقف مع Reduced Motion أو تبويب مخفي.
+- **انتقال العدسة (iris):** طبقة بتقفل وتفتح بين العوالم.
+- **الهيرو/البلاتة:** فريمات مستقيمة، tilt خفيف عند hover (ديسكتوب فقط).
+- كل الحركات تحترم `prefers-reduced-motion` و`?motion=reduce`.
 
-## 8. الأسطح والحالات
+## 8. الأسطح والاتجاه
 
-- زوايا مقطوعة: `--r-xs 2` · `--r-sm 3` · `--r-md 4` · `--r-lg 6` · `--r-xl 10` · `--r-full 999px` للدوائر فقط.
-- حدود 1px، إطارات مزدوجة للبلاتة، وعلامات ركن (corner ticks).
-- الحالات: hover (إشارة/خلفية خفيفة)، focus-visible (outline جمرية 2px + offset 3px)، active، pending (dashed)، wip (نقطة مفرغة).
+- زوايا شبه حادة (`--r-sm 3px` … `--r-xl 10px`) — الدوائر فقط `999px`.
+- حدود 1px، بدون زجاج/blur.
+- CSS منطقي RTL، العربي افتراضي والإنجليزي `/en`.
 - أهداف اللمس ≥ 44×44px، والمنيو فول-سكرين مع Esc.

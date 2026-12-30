@@ -1,8 +1,8 @@
 # FZA3HA Portfolio 2.0
 
-الموقع الشخصي لـ **FZA3HA — Software Engineer**: هوية **Instrument** — جهاز إشارة داكن بحقل خطي ثلاثي الأبعاد على Canvas، إشارة جمرية واحدة، تايبوغرافي تحريري (Space Grotesk / Reem Kufi / IBM Plex Sans Arabic / IBM Plex Mono)، عربي + إنجليزي، وثيم داكن فقط.
+الموقع الشخصي لـ **FZA3HA — Software Engineer**: هوية **APERTURE** — العلامة كفتحة عدسة على عوالم المشاريع: مشاهد 3D بـReact Three Fiber وشيدرز GLSL، انتقالات عدسة، تايبوغرافي سيريف تحريري (Fraunces / Amiri / IBM Plex Sans Arabic / IBM Plex Mono)، عربي + إنجليزي، وثيم داكن فقط.
 
-- **Stack:** React 19 · TypeScript · Vite 8 · Motion · Lucide · React Icons (`fa6`) · Vitest
+- **Stack:** React 19 · TypeScript · Vite 8 · Three.js · React Three Fiber · Drei · Motion · Lucide · React Icons (`fa6`) · Vitest
 - **النشر:** GitHub Pages (Static، بدون Backend) → https://fza3ha.github.io/FZA3HA-Portfolio/
 - **المحتوى:** ملفات TypeScript في `src/data/`
 
@@ -33,32 +33,32 @@ npm run dev        # http://localhost:5173
 
 ## الهوية البصرية
 
-- **Instrument** — المصدر الوحيد للألوان: `src/styles/tokens.css`.
-  - خلفيات أوبسيديان: `--void #050706` · `--ink #070a09` · `--ink-2 #0c110f` · `--ink-3 #121915` · `--ink-4 #1b231e` · `--paper #050706`.
-  - نص طبشوري: `--chalk #e8e4d8` · `--chalk-soft #c3c0b3` · `--muted #8f978e` · `--dim #838b82`.
-  - **إشارة جمرية واحدة فقط:** `--beacon #ff5c33` (hover `#ff7a57` · deep `#a6361a` · نص فوقها `#140a06`) — ممنوع accent لكل مشروع أو قسم، وممنوع ليموني/نيون أو بنفسجي/وردي AI-style أو gradients مبالغة.
+- **APERTURE** — المصدر الوحيد للألوان: `src/styles/tokens.css`.
+  - خلفيات أوبسيديان: `--void #060707` · `--ink #060707` · `--ink-2 #0a0b0b` · `--ink-3 #111413` · `--ink-4 #1a1e1c` · `--paper #040505`.
+  - نص طبشوري: `--chalk #ece6d8` · `--chalk-soft #cfc9ba` · `--muted #a9a496` · `--dim #8a8579`.
+  - **إشارة جمرية واحدة فقط:** `--beacon #ff4d2e` (hover `#ff6a4f` · deep `#a32c18` · نص فوقها `#140a06`) — ممنوع accent لكل مشروع أو قسم، وممنوع ليموني/نيون أو بنفسجي/وردي AI-style أو gradients مبالغة.
   - `--danger #ff7a66` للحالات الوظيفية فقط.
-  - الشيت المدخّن (`--sheet`) خاص بـCase ONE DENTAL LAB فقط، وكل الـCases بيئات داكنة.
-- **الخطوط:** Space Grotesk (لاتيني Display) · Reem Kufi (عربي Display) · IBM Plex Sans Arabic (نص) · IBM Plex Mono (تقني).
+  - الدوسيه المدخّن (`--sheet`) خاص بـCase ONE DENTAL LAB فقط، وكل الـCases بيئات داكنة.
+- **الخطوط:** Fraunces (لاتيني Display) · Amiri (عربي Display) · IBM Plex Sans Arabic (نص) · IBM Plex Mono (تقني).
 - **الأيقونات:** أيقونات البراند الرسمية من `react-icons/fa6` عبر `src/components/SocialIcon.tsx` (GitHub · Instagram · LinkedIn · X · YouTube · Telegram · WhatsApp · Envelope + fallback `FaLink`). Lucide للوظائف العامة فقط.
 - اللوجو الرسمي `public/logo/emblem.webp` يُعرض كما هو (`object-fit: contain`).
-- `favicon.svg`/`monogram.svg` بهوية Instrument · `og.jpg` 1200×630 · `theme-color #070a09`.
+- `favicon.svg`/`monogram.svg` بهوية APERTURE · `og.jpg` 1200×630 · `theme-color #060707`.
 
 ## البنية
 
 ```
 src/
-  components/   Nav · Footer · Intro · Reveal · Background · ProjectCard · Pending · Seo · SocialIcon
-                Clock · SignalField · StationDial · StationReadout · Telemetry
+  components/   Nav · Footer · Intro · Reveal · Background · ProjectCard · Pending · Seo · SocialIcon · Clock
   data/         site.ts · projects.ts · types.ts  ← المحتوى هنا
-  hooks/        useLang.tsx
+  hooks/        useLang.tsx · useQuality.ts · useMediaQuery.ts
   layouts/      SiteLayout.tsx
-  lib/          i18n.ts · assets.ts · routes.ts · projectStyle.ts · stations.ts
-                signal.ts (توقيعات المحطات) · signalEngine.ts (محرك الكانفاس) · motion.ts
+  lib/          i18n.ts · assets.ts · routes.ts · projectStyle.ts · motion.ts · webgl.ts · worlds.ts
+  three/        ApertureScene · ApertureRing · World · shaders.ts · types.ts
+    worlds/     SkyvWorld · DentalWorld · WeddingWorld · ImsakiyahWorld · OperatorWorld · TransmissionWorld
   pages/        Home · ProjectPage · NotFound
     cases/      SkyvCase · DentalCase · WeddingCase · ImsakiyahCase · GenericCase + parts
-  sections/     Instrument · About · Work · Expertise · Contact
-  styles/       tokens · base · layout · sections · pages
+  sections/     Experience · About · Work · Expertise · Contact
+  styles/       tokens · base · layout · sections · experience · pages
 infra/          telegram-worker/ (Worker اختياري للتوكن على السيرفر)
 docs/           المواصفات + دليل إضافة المشاريع
 reports/        تقارير الاختبارات والقرارات والمعلومات الناقصة

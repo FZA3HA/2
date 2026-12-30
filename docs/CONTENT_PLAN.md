@@ -12,11 +12,11 @@
 | `...\links.json` (قراءة فقط) | روابط السوشيال |
 | `E:\مواقع\1212\public\*` (قراءة فقط) | اللوجو، الأيقونات، صور المشاريع |
 | `E:\مواقع\1212\infra\telegram-worker\README.md` + صفحة t.me الحقيقية | رابط بوت التواصل المتحقق منه |
-| قرارات المستخدم في المحادثة | هوية Instrument، المشاريع المعروضة، استبعاد SHADO، القواعد الثابتة |
+| قرارات المستخدم في المحادثة | هوية APERTURE، المشاريع المعروضة، استبعاد SHADO، القواعد الثابتة |
 
 ## 2. توزيع المحتوى على الأقسام
 
-### Instrument (الرئيسية)
+### APERTURE (الرئيسية)
 
 - Brand: **FZA3HA**
 - Role: **Software Engineer** (مهندس برمجيات)
@@ -77,7 +77,7 @@
 ## 4. هوية 2.0
 
 - الاسم والمسمى: FZA3HA / Software Engineer.
-- الهوية البصرية: **Instrument** بإشارة قرمزية واحدة (`docs/BRAND_GUIDELINES.md` · `docs/DESIGN_SYSTEM.md`).
+- الهوية البصرية: **APERTURE** بإشارة قرمزية واحدة (`docs/BRAND_GUIDELINES.md` · `docs/DESIGN_SYSTEM.md`).
 - أيقونات البراند الرسمية من `react-icons/fa6` عبر `SocialIcon` + Lucide للوظائف العامة.
 - كل نصوص الواجهة (Nav، Buttons، Labels، Case sections، Pending) في `src/lib/i18n.ts` بلغتين.
 - كل مشروع له صفحة Case Study مستقلة بتصميم يناسب طبيعته (4 تصاميم) + `GenericCase` لأي مشروع جديد.

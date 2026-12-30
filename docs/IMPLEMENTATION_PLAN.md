@@ -1,6 +1,6 @@
 # FZA3HA Portfolio 2.0 — Implementation Plan
 
-> الحالة: v2.0 منفّذ ومُختبر ومنشور (هوية **Instrument** + حقل إشارة تفاعلي + اختبار شامل). آخر تحديث: 2026-12-19.
+> الحالة: v2.0 منفّذ ومُختبر ومنشور (هوية **APERTURE** + حقل إشارة تفاعلي + اختبار شامل). آخر تحديث: 2026-12-19.
 
 ## 1. المعمارية
 
@@ -14,7 +14,7 @@ URL ──▶ React Router (basename = BASE_URL)
                 └── SiteLayout ── Skip link / Background / Intro / Nav / Footer
                       └── main
                             ├── Home (/) + (/en)
-                            │     Instrument · About · Work · Expertise · Contact
+                            │     APERTURE · About · Work · Expertise · Contact
                             ├── ProjectPage (/projects/:slug) + (/en/projects/:slug)
                             │     ├── SkyvCase      (.sky)
                             │     ├── DentalCase    (.dental)
@@ -60,7 +60,7 @@ FZA3HA-Portfolio/
 │   ├── lib/                  i18n.ts · assets.ts · routes.ts · projectStyle.ts · stations.ts · signal.ts · signalEngine.ts · motion.ts · i18n.test.ts
 │   ├── pages/                Home.tsx · ProjectPage.tsx · NotFound.tsx
 │   │   └── cases/            parts.tsx · SkyvCase · DentalCase · WeddingCase · ImsakiyahCase · GenericCase
-│   ├── sections/             Instrument · About · Work · Expertise · Contact
+│   ├── sections/             APERTURE · About · Work · Expertise · Contact
 │   ├── styles/               tokens · base · layout · sections · pages
 │   ├── App.tsx               Router + Routes
 │   └── main.tsx              Entry + CSS imports + motion override
@@ -81,8 +81,8 @@ FZA3HA-Portfolio/
 | الداتا TypeScript | تحقق أثناء البناء + autocomplete |
 | `asset()` للحل مع الـbase | الصور تفتح تحت الـsub-path |
 | بلوكات Pending للمحتوى الناقص | عدم اختراع المعلومات |
-| **هوية Instrument:** توكنز أوبسيديان/طبشور/جمرة واحدة | الهوية المعتمدة من Prototype 0.1: جهاز إشارة داكن |
-| Space Grotesk + Reem Kufi + IBM Plex Sans Arabic + IBM Plex Mono | عيّنات مرندرة فعلًا لعربي/إنجليزي قبل الاختيار |
+| **هوية APERTURE:** توكنز أوبسيديان/طبشور/جمرة واحدة | الهوية المعتمدة من Prototype 0.1: جهاز إشارة داكن |
+| Fraunces + Amiri + IBM Plex Sans Arabic + IBM Plex Mono | عيّنات مرندرة فعلًا لعربي/إنجليزي قبل الاختيار |
 | **محرك إشارة** Canvas 2D بإسقاط 3D حقيقي (`signalEngine.ts`) | عمق وتفاعل ومعنى بتكلفة أقل من WebGL، مع أداء موبايل ممتاز |
 | توقيع بصري مجرد لكل مشروع (`signal.ts`) | تمييز المحطات بدون أي ادعاء عن مميزات المشروع |
 | المقياس (Dial) هو تنقل المشاريع الوحيد | تطبيق المفهوم: بدون Navbar تقليدي أو كروت مشاريع |
@@ -92,7 +92,7 @@ FZA3HA-Portfolio/
 | حذف `src/data/telegram.ts` بالكامل | التوكن كان مكشوفًا في الحزمة العامة |
 | `?motion=reduce` + إعداد النظام | اختبار Reduced Motion فعليًا وقابلية فرض الوضع الهادئ |
 | `react-icons/fa6` للبراند + Lucide للوظائف | شعارات رسمية بدل الرسم اليدوي |
-| `og.jpg` 1200×630 و`favicon.svg`/`monogram.svg` بهوية Instrument | اتساق المشاركة والفافيكون |
+| `og.jpg` 1200×630 و`favicon.svg`/`monogram.svg` بهوية APERTURE | اتساق المشاركة والفافيكون |
 | إضافة المشاريع عبر OpenCode فقط (Skill + Docs) | مفيش Backend/CMS/AI Agent |
 | المشروع في `D:\Projects\FZA3HA-Portfolio` | استقلال عن القديم + قاعدة عدم الكتابة على `C:` |
 
@@ -121,9 +121,9 @@ FZA3HA-Portfolio/
 | # | المرحلة | الحالة |
 | --- | --- | --- |
 | 1 | Setup & Docs | ✅ |
-| 2 | Design System (Instrument) | ✅ |
+| 2 | Design System (APERTURE) | ✅ |
 | 3 | Core Layout (Status rail/Footer/Intro/Background) | ✅ |
-| 4 | Instrument console (Signal field + Readout + Telemetry + Dial) | ✅ |
+| 4 | APERTURE console (Signal field + Readout + Telemetry + Dial) | ✅ |
 | 5 | Sections (About/Work/Expertise/Contact) | ✅ |
 | 6 | Case Studies (4 تصاميم + GenericCase) | ✅ |
 | 7 | Motion & Interaction | ✅ |

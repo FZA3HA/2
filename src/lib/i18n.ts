@@ -31,6 +31,14 @@ const strings = {
   'instrument.tuneOut': { ar: 'خروج من التردد', en: 'Tune out' },
   'instrument.pointerHint': { ar: 'حرّك المؤشر لضبط الحقل', en: 'Move the pointer to tune the field' },
 
+  'station.operator': { ar: 'المشغّل', en: 'Operator' },
+  'station.transmission': { ar: 'الإرسال', en: 'Transmission' },
+  'experience.index': { ar: 'فهرس العوالم', en: 'World index' },
+  'experience.close': { ar: 'اقفل', en: 'Close' },
+  'experience.openProfile': { ar: 'افتح البروفايل', en: 'Open profile' },
+  'experience.swipe': { ar: 'اسحب أو استخدم الأسهم', en: 'Swipe or use the arrows' },
+  'experience.details': { ar: 'التفاصيل', en: 'Details' },
+
   'about.eyebrow': { ar: 'من أنا', en: 'About me' },
   'about.title': { ar: 'مطوّر بيبني أدوات بتوفّر وقت', en: 'A developer who builds time-saving tools' },
 

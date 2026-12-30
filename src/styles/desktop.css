@@ -1,0 +1,666 @@
+/* Desktop-style homepage: light wallpaper, draggable icons/windows, dock. */
+
+.desktop {
+  position: relative;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: #1c1c1a;
+  background:
+    radial-gradient(ellipse at center, transparent 48%, rgba(24, 12, 3, 0.48) 100%),
+    repeating-linear-gradient(
+      to right,
+      transparent 0 117px,
+      rgba(24, 13, 4, 0.68) 117px 119px,
+      rgba(255, 235, 200, 0.16) 119px 120px
+    ),
+    repeating-linear-gradient(
+      92deg,
+      rgba(255, 232, 196, 0.06) 0 1px,
+      transparent 1px 4px,
+      rgba(35, 19, 6, 0.09) 4px 5px,
+      transparent 5px 9px
+    ),
+    repeating-linear-gradient(
+      88deg,
+      rgba(255, 230, 190, 0.045) 0 3px,
+      transparent 3px 11px,
+      rgba(35, 19, 6, 0.055) 11px 14px,
+      transparent 14px 23px
+    ),
+    radial-gradient(circle at 18% 32%, rgba(38, 22, 8, 0.5) 0 2px, rgba(58, 36, 16, 0.35) 2px 4px, rgba(38, 22, 8, 0.28) 4px 6px, rgba(58, 36, 16, 0.18) 6px 10px, rgba(38, 22, 8, 0.12) 10px 15px, transparent 17px),
+    radial-gradient(circle at 74% 58%, rgba(38, 22, 8, 0.48) 0 2px, rgba(58, 36, 16, 0.33) 2px 5px, rgba(38, 22, 8, 0.26) 5px 7px, rgba(58, 36, 16, 0.17) 7px 12px, rgba(38, 22, 8, 0.11) 12px 17px, transparent 19px),
+    radial-gradient(circle at 88% 22%, rgba(38, 22, 8, 0.44) 0 2px, rgba(58, 36, 16, 0.3) 2px 4px, rgba(38, 22, 8, 0.22) 4px 6px, rgba(58, 36, 16, 0.14) 6px 9px, transparent 12px),
+    repeating-linear-gradient(to right, #7d5836 0, #9a6c41 26px, #a97a4b 55px, #8a613c 88px, #75502f 117px, #654628 118px),
+    linear-gradient(#8a613c, #75502f);
+  font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  user-select: none;
+}
+.desktop :focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+.desktop h1,
+.desktop h2,
+.desktop h3 {
+  font-family: inherit;
+  letter-spacing: 0;
+}
+
+/* wallpaper: memorial wall — center emblem + every project engraved in stone */
+.desk-fx {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+}
+.desk-fx::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.18' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.13 0 0 0 0 0.07 0 0 0 0 0.02 0 0 0 0.7 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.desk-wall {
+  position: absolute;
+  inset: 0;
+}
+.desk-center-mark {
+  position: absolute;
+  left: 50%;
+  top: 45%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+.desk-center-mark img {
+  height: clamp(110px, 20vh, 185px);
+  width: auto;
+  max-width: 46vw;
+  object-fit: contain;
+  opacity: 0.55;
+  filter: sepia(1) brightness(0.58) contrast(1.3) drop-shadow(0 2px 0 rgba(255, 240, 210, 0.4))
+    drop-shadow(0 -1px 1px rgba(24, 12, 3, 0.6));
+}
+.desk-center-mark span {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: clamp(48px, 7.5vw, 108px);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.1;
+}
+.desk-engrave {
+  position: absolute;
+  left: var(--ex, 50%);
+  top: var(--ey, 50%);
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 230px;
+  text-align: center;
+}
+.desk-engrave b {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: clamp(17px, 2.6vw, 30px);
+  font-weight: 700;
+  letter-spacing: 2px;
+  line-height: 1.3;
+}
+
+/* top bar */
+.desk-topbar {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 18px;
+  font-size: 14px;
+  color: #f6dfbd;
+  background: linear-gradient(#2b1608ee, #3d2210dd);
+  box-shadow: 0 2px 0 #ffd9a033, 0 6px 14px #0007;
+  z-index: 20000;
+}
+.desk-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+}
+.desk-brand img {
+  width: auto;
+  height: 28px;
+  max-width: 60px;
+  object-fit: contain;
+}
+.desk-topbar__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #f6dfbd;
+  font-size: 12px;
+}
+.desk-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #28c840;
+  box-shadow: 0 0 0 3px rgba(40, 200, 64, 0.25);
+}
+.desk-clock {
+  font-family: ui-monospace, monospace;
+  font-size: 13px;
+  direction: ltr;
+  white-space: nowrap;
+}
+
+/* hero line sits under the engraved center emblem */
+.desk-hero {
+  z-index: 1;
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: end center;
+  text-align: center;
+  pointer-events: none;
+  padding: 16px 16px 15dvh;
+}
+.desk-hero p {
+  font-size: 19px;
+  line-height: 1.9;
+  width: min(620px, 90vw);
+  max-width: 90vw;
+  margin-inline: auto;
+}
+
+/* desk area + icons */
+.desk-area {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  min-height: 0;
+}
+.desk-icon {
+  position: absolute;
+  width: 96px;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  touch-action: none;
+  padding: 6px;
+  border-radius: 10px;
+  z-index: 1;
+  cursor: grab;
+  text-align: center;
+}
+.desk-icon__tile {
+  width: 66px;
+  height: 54px;
+  border-radius: 12px;
+  padding: 5px;
+  background: linear-gradient(145deg, #e2b77c, #b98449);
+  box-shadow: inset 0 1px 0 #ffe9c4, inset 0 -3px 0 #7a4c22, 0 7px 12px #0008;
+  overflow: hidden;
+  transition: transform 0.2s ease;
+  display: block;
+}
+.desk-icon__tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+  pointer-events: none;
+}
+.desk-icon__tile img.is-logo {
+  object-fit: contain;
+  padding: 4px;
+  background: #fff;
+}
+.desk-win__logo {
+  height: 46px;
+  width: auto;
+  max-width: 180px;
+  object-fit: contain;
+  margin-bottom: 8px;
+}
+.desk-icon:hover .desk-icon__tile {
+  transform: translateY(-4px) rotate(-3deg);
+}
+.desk-icon:focus-visible .desk-icon__tile {
+  transform: translateY(-4px);
+}
+.desk-icon span {
+  font-size: 12px;
+  line-height: 1.4;
+  padding: 1px 4px;
+  color: #f6dfbd;
+  text-shadow: 0 1px 3px #000;
+  max-width: 96px;
+  overflow-wrap: anywhere;
+}
+.desk-icon.is-sel span {
+  background: #2563eb;
+  color: #fff;
+}
+
+/* windows */
+.desk-win {
+  position: absolute;
+  width: min(440px, calc(100vw - 20px));
+  max-height: calc(100dvh - 160px);
+  display: flex;
+  flex-direction: column;
+  background: #fbfbf9;
+  border-radius: 14px;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.4);
+  animation: deskPop 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  color: #1c1c1a;
+  overflow: hidden;
+}
+.desk-win.is-max {
+  inset: 52px 10px 96px;
+  width: auto;
+  max-height: none;
+}
+@keyframes deskPop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+.desk-win__bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 11px 14px;
+  cursor: grab;
+  touch-action: none;
+  font-size: 12px;
+  color: #666;
+  flex: none;
+}
+.desk-win__bar:active {
+  cursor: grabbing;
+}
+.desk-win__btn {
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  border-radius: 50%;
+  flex: none;
+}
+.desk-win__btn--close {
+  background: #ff5f57;
+}
+.desk-win__btn--max {
+  background: #28c840;
+}
+.desk-win__title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.desk-win__body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px 22px 22px;
+  user-select: text;
+}
+.desk-win__h2 {
+  font-size: 26px;
+  margin-bottom: 6px;
+  line-height: 1.35;
+  font-weight: 700;
+}
+.desk-win__body p {
+  font-size: 14px;
+  line-height: 1.9;
+  color: #555;
+}
+.desk-h3 {
+  font-size: 16px;
+  margin: 18px 0 4px;
+  font-weight: 700;
+}
+.desk-dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+  margin: 16px 0;
+  text-align: center;
+}
+.desk-dl dt {
+  font-size: 11px;
+  color: #888;
+}
+.desk-dl dd {
+  font-size: 13px;
+  color: #1c1c1a;
+  margin: 0;
+}
+.desk-shot {
+  width: 100%;
+  aspect-ratio: 16/10;
+  object-fit: cover;
+  border-radius: 10px;
+  margin: 4px 0 8px;
+  background: #ddd;
+}
+.desk-list {
+  list-style: disc;
+  padding-inline-start: 20px;
+  color: #444;
+  font-size: 14px;
+  line-height: 1.9;
+}
+.desk-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  padding: 0;
+}
+.desk-tags li {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #eceae4;
+  font-size: 12px;
+}
+.desk-rows > button,
+.desk-rows > a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  text-align: start;
+  padding: 10px 2px;
+  border-bottom: 1px solid #ddd;
+  font-size: 14px;
+  cursor: pointer;
+}
+.desk-rows > button:hover,
+.desk-rows > a:hover {
+  color: #2563eb;
+}
+.desk-rows svg {
+  width: 15px;
+  height: 15px;
+  vertical-align: -2px;
+}
+.desk-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.desk-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: #1c1c1a;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+}
+.desk-links a svg {
+  width: 15px;
+  height: 15px;
+}
+.desk-avail {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  font-weight: 700;
+  color: #2e7d32 !important;
+}
+.desk-avail svg {
+  width: 16px;
+  height: 16px;
+}
+.desk-skillgroup {
+  margin-top: 8px;
+}
+
+/* dock */
+.desk-dock {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 22px;
+  background: linear-gradient(#3d2210, #2b1608);
+  box-shadow: inset 0 1px 0 #ffd9a055, 0 12px 24px #0009;
+  z-index: 10000;
+  max-width: calc(100vw - 16px);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.desk-dock::-webkit-scrollbar {
+  display: none;
+}
+.desk-dock button,
+.desk-dock__link {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 54px;
+  min-height: 54px;
+  padding: 4px 10px;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #e2b77c, #b98449);
+  box-shadow: inset 0 1px 0 #ffe9c4, inset 0 -3px 0 #7a4c22;
+  font-size: 12px;
+  font-weight: 700;
+  color: #3d200c;
+  transition: transform 0.15s ease;
+  flex: none;
+}
+.desk-dock button svg,
+.desk-dock__link svg {
+  width: 18px;
+  height: 18px;
+}
+.desk-dock button:hover,
+.desk-dock__link:hover {
+  transform: translateY(-8px) scale(1.12);
+}
+
+@media (max-width: 520px) {
+  .desk-engrave {
+    width: 112px;
+  }
+  .desk-engrave b {
+    font-size: 13px;
+  }
+  .desk-center-mark img {
+    height: clamp(84px, 16vh, 120px);
+  }
+  .desk-icon {
+    width: 82px;
+  }
+  .desk-icon__tile {
+    width: 56px;
+    height: 44px;
+  }
+  .desk-hero p {
+    font-size: 15px;
+  }
+  .desk-topbar {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+  .desk-topbar__tag {
+    font-size: 11px;
+  }
+  .desk-win__btn {
+    width: 26px;
+    height: 26px;
+    min-width: 26px;
+  }
+  .desk-win__h2 {
+    font-size: 22px;
+  }
+}
+
+/* Pending block (global dark-theme classes) re-toned for the light desk */
+.desktop .pending {
+  border: 1px dashed #c9a94e;
+  background: #fff8e6;
+  color: #6b5b2a;
+  border-radius: 10px;
+  margin-top: 14px;
+}
+.desktop .pending__title {
+  color: #1c1c1a;
+}
+
+/* carved-wood wallpaper (SVG planks + grain) and carved type */
+.desk-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.carve {
+  filter: url(#carve);
+  color: #3d200c;
+}
+.desk-medal {
+  width: min(210px, 52vw);
+  height: min(210px, 52vw);
+  border-radius: 50%;
+  background: #00000026;
+  box-shadow: inset 0 9px 14px #1c0c02cc, inset 0 -3px 4px #ffd9a080, 0 2px 2px #ffd9a055;
+  display: grid;
+  place-items: center;
+}
+.desk-center-mark .desk-medal img {
+  width: 92%;
+  height: 92%;
+  max-width: none;
+  border-radius: 50%;
+  object-fit: cover;
+  opacity: 1;
+  filter: none;
+  box-shadow: 0 2px 6px #00000066;
+}
+.desk-dock button svg,
+.desk-dock__link svg {
+  width: 24px;
+  height: 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .desk-win {
+    animation: none;
+  }
+  .desk-icon__tile,
+  .desk-dock button {
+    transition: none;
+  }
+}
+
+/* small screens: everything stays visible without horizontal scrolling */
+@media (max-width: 520px) {
+  .desk-dock {
+    gap: 6px;
+    padding: 8px;
+    bottom: 10px;
+  }
+  .desk-dock button,
+  .desk-dock__link {
+    min-width: 46px;
+    min-height: 46px;
+    padding: 2px;
+  }
+  .desk-dock button svg,
+  .desk-dock__link svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+@media (max-width: 360px) {
+  .desk-brand b {
+    display: none;
+  }
+  .desk-dock {
+    gap: 4px;
+    padding: 6px;
+  }
+  .desk-dock button,
+  .desk-dock__link {
+    min-width: 40px;
+    min-height: 44px;
+    padding: 1px;
+  }
+  .desk-medal {
+    width: min(170px, 58vw);
+    height: min(170px, 58vw);
+  }
+  .desk-engrave b {
+    font-size: 11px;
+  }
+}
+
+@media (max-height: 560px) {
+  .desk-center-mark {
+    top: 38%;
+  }
+  .desk-medal {
+    width: min(110px, 26vh);
+    height: min(110px, 26vh);
+  }
+  .desk-center-mark span {
+    font-size: clamp(28px, 8vh, 48px);
+  }
+  .desk-hero {
+    padding-bottom: 100px;
+  }
+  .desktop .desk-role {
+    font-size: 12px;
+    line-height: 1.6;
+    width: min(480px, 72vw);
+  }
+  .desk-engrave {
+    width: 170px;
+  }
+  .desk-engrave b {
+    font-size: 14px;
+  }
+}
+
+@media (max-height: 420px) {
+  .desk-center-mark {
+    top: 42%;
+  }
+  .desk-medal {
+    width: min(84px, 22vh);
+    height: min(84px, 22vh);
+  }
+  .desk-center-mark span {
+    font-size: clamp(26px, 7vh, 44px);
+  }
+  .desk-hero {
+    padding-bottom: 96px;
+  }
+}

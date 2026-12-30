@@ -53,6 +53,12 @@ export interface Project {
   summary: Localized;
   /** Empty string → the UI shows the monogram placeholder. */
   image: string;
+  /** Official project logo/mark; falls back to `image` when absent. */
+  logo?: string;
+  /** Compact label for the desktop icon; falls back to `name`. */
+  shortName?: string;
+  /** Label engraved into the wallpaper; falls back to `name`. */
+  engravedName?: string;
   tags: string[];
   links: ProjectLink[];
   caseStudy: CaseStudy;

@@ -20,6 +20,7 @@ export const projects: Project[] = [
       en: 'Downloaders are full of ads — this Windows app pulls from 1000+ sites and exports tagged MP3s in one step, with no ads.',
     },
     image: '/projects/skyv.jpg',
+    logo: '/projects/skyv.jpg',
     tags: ['Python', 'Tkinter', 'yt-dlp', 'Windows'],
     links: [
       { label: { ar: 'آخر إصدار', en: 'Latest release' }, url: 'https://github.com/FZA3HA/skyV/releases/latest', kind: 'download' },
@@ -69,6 +70,8 @@ export const projects: Project[] = [
   {
     slug: 'one-dental-lab',
     name: 'ONE DENTAL LABORATORY',
+    shortName: '1D',
+    engravedName: '1D lab',
     kind: { ar: 'موقع أعمال', en: 'Business Website' },
     category: 'web',
     year: '2026',
@@ -78,6 +81,7 @@ export const projects: Project[] = [
       en: 'Dental laboratory for dentists and clinics.',
     },
     image: '/projects/one-dental-lab.jpg',
+    logo: '/projects/one-dental-lab-logo.jpg',
     tags: ['Dental', 'Web'],
     links: [
       { label: { ar: 'زيارة الموقع', en: 'Visit site' }, url: 'https://fza3ha.github.io/one-dental-lab/', kind: 'live' },
@@ -119,6 +123,7 @@ export const projects: Project[] = [
       en: 'An interactive wedding invitation: countdown, venue details, photos and a guestbook.',
     },
     image: '/projects/wedding-invitation.jpg',
+    logo: '/projects/wedding-invitation.jpg',
     tags: ['Wedding', 'Invitation', 'Web'],
     links: [
       { label: { ar: 'فتح الدعوة', en: 'Open invitation' }, url: 'https://fza3ha.github.io/wedding-invitation-2/', kind: 'live' },
@@ -166,7 +171,7 @@ export const projects: Project[] = [
     },
   },
   {
-    slug: 'imsakiyah',    name: 'FZA3HA Imsakiyah',
+    slug: 'imsakiyah',    name: 'Imsakiyah',
     kind: { ar: 'تطبيق ويب', en: 'Web Application' },
     category: 'web',
     year: '2026',
@@ -176,6 +181,7 @@ export const projects: Project[] = [
       en: 'Two builds of the same project (Full + Lite): prayer timings, an iftar countdown and a daily card — opens instantly, no ads.',
     },
     image: '/projects/imsakiyah-1448h.jpg',
+    logo: '/projects/imsakiyah-1448h.jpg',
     tags: ['Ramadan', 'Countdown', 'Web', 'TypeScript'],
     links: [
       { label: { ar: 'النسخة الكاملة', en: 'Full version' }, url: 'https://fza3ha.github.io/imsakiyah-1448h/', kind: 'live' },
@@ -222,6 +228,67 @@ export const projects: Project[] = [
         {
           src: '/projects/imsakiyah-lite.jpg',
           alt: { ar: 'لقطة من النسخة الخفيفة', en: 'Screenshot of the lite version' },
+        },
+      ],
+      challenges: [],
+    },
+  },
+  {
+    slug: 'salaty',
+    name: 'Salaty',
+    kind: { ar: 'تطبيق ويندوز', en: 'Windows Application' },
+    category: 'app',
+    year: '2026',
+    status: 'live',
+    summary: {
+      ar: 'تطبيق مواقيت صلاة لويندوز بواجهة عربية/إنجليزية، ساكن في صينية النظام، وبيشتغل أوفلاين بالكامل بعد أول تحديد لموقعك.',
+      en: 'A Windows prayer-times tray app with Arabic/English UI and fully offline calculations after the first online location lookup.',
+    },
+    image: '/projects/salaty.png',
+    logo: '/projects/salaty-logo.png',
+    tags: ['Python', 'Windows', 'Prayer Times', 'Tray App'],
+    links: [
+      { label: { ar: 'آخر إصدار', en: 'Latest release' }, url: 'https://github.com/FZA3HA/Salaty/releases/latest', kind: 'download' },
+      { label: { ar: 'GitHub', en: 'GitHub' }, url: 'https://github.com/FZA3HA/Salaty', kind: 'repo' },
+    ],
+    caseStudy: {
+      overview: [
+        {
+          ar: 'تطبيق مواقيت صلاة لويندوز، بيقعد في صينية النظام وبيحسب المواقيت محليًا من غير إنترنت بعد أول مرة يحدد موقعك.',
+          en: 'A Windows prayer-times app that lives in the system tray and computes times locally — fully offline after the first location lookup.',
+        },
+      ],
+      goal: [
+        {
+          ar: 'مواقيت الصلوات والتنبيهات والأذان من غير ما تفتح المتصفح ولا تحتاج إنترنت.',
+          en: 'Prayer times, reminders and adhan without opening a browser or needing the internet.',
+        },
+      ],
+      problem: [],
+      solution: [
+        {
+          ar: 'أيقونة في الصينية تعرض المواقيت، وتنبيهات قبل الصلاة وبعدها، وأذان بصوت قابل للتخصيص — الفجر له أذان مستقل.',
+          en: 'A tray icon with the timings, pre/post-prayer reminders, and customizable adhan audio — with a separate Fajr adhan.',
+        },
+      ],
+      features: [
+        { ar: 'مواقيت الصلوات في صينية النظام', en: 'Prayer times in the system tray' },
+        { ar: 'واجهة عربية / إنجليزية', en: 'Arabic / English UI' },
+        { ar: 'حساب أوفلاين كامل بعد أول تحديد للموقع', en: 'Fully offline after the first location lookup' },
+        { ar: 'تنبيهات قبل الصلاة وبعدها', en: 'Pre- and post-prayer reminders' },
+        { ar: 'أذان بصوت مخصص، وأذان مستقل للفجر', en: 'Custom adhan audio, with a separate Fajr adhan' },
+        { ar: 'تقويم هجري', en: 'Hijri calendar' },
+        { ar: 'بدء التشغيل مع ويندوز من الإعدادات', en: 'Start with Windows from settings' },
+      ],
+      technologies: ['Python'],
+      screenshots: [
+        {
+          src: '/projects/salaty.png',
+          alt: { ar: 'واجهة تطبيق Salaty', en: 'Salaty application interface' },
+        },
+        {
+          src: '/projects/salaty-logo.png',
+          alt: { ar: 'شعار Salaty', en: 'Salaty logo' },
         },
       ],
       challenges: [],

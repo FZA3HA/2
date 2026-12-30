@@ -1,175 +1,103 @@
 # Test Report — FZA3HA Portfolio 2.0
 
-> التاريخ: 2026-12-19 · البيئة: Windows · Node v26.14.0 · npm 11.21.3
-> المشروع: `D:\Projects\FZA3HA-Portfolio` · المعاينة: `http://127.0.0.1:4173/FZA3HA-Portfolio/`
-> الموقع المنشور: **https://fza3ha.github.io/FZA3HA-Portfolio/**
-> الهوية الحالية: **Instrument** (جهاز إشارة داكن · إشارة جمرية واحدة).
+> التاريخ: 2026-12-20 · البيئة: Windows · Node v26.14.0 · npm 11.21.3
+> المشروع: `D:\Projects\FZA3HA-Portfolio` · المعاينة المحلية: `http://127.0.0.1:4173/FZA3HA-Portfolio/`
+> الهوية الحالية: **APERTURE** (فتحة العدسة · Dark-first · إشارة جمرية واحدة).
+> **لم يُنشر** هذا البناء على GitHub Pages بانتظار المراجعة الصريحة.
 
-## 1. ملخص سريع
+## 1. ملخص
 
 | الفحص | النتيجة |
 | --- | --- |
-| `npm run typecheck` | ✅ exit 0 — بدون أخطاء |
+| `npm run typecheck` | ✅ exit 0 |
 | `npm test` | ✅ 2 ملفات / 10 اختبارات |
-| `npm run build` | ✅ exit 0 — `dist/index.html` 2.70 kB (2,708 bytes) |
-| `dist/404.html` = `dist/index.html` | ✅ متطابقان (SHA-256) |
-| Lighthouse: الرئيسية AR · EN · skyV · Dental · Wedding · Imsakiyah · 404 | ✅ **Accessibility 100 · Best Practices 100 · SEO 100** |
-| الموبايل 320/360/375/390/430 | ✅ overflow 0 · offenders 0 · أهداف لمس ناقصة 0 · نص < 9.5px 0 · صور مكسورة 0 |
-| Reduced Motion (فعلي) | ✅ عبر `?motion=reduce` وإعداد النظام: الكانفاس ثابت، الحركات متوقفة، الـIntro يتخطى |
-| فحص الأسرار في البناء | ✅ 0 توكن في `src/` و0 في `dist/` |
-| Console errors | ✅ 0 |
-| النشر | ✅ GitHub Pages |
+| `npm run build` | ✅ exit 0 |
+| Lighthouse — الرئيسية AR/EN · 4 Cases · 404 | ✅ **Accessibility 100 · Best Practices 100 · SEO 100** |
+| الموبايل 320 / 375 / 430 — 11 مسارًا | ✅ صفر overflow · صفر offenders · صفر أهداف لمس < 44 · صفر نص < 9.5px · صفر صور مكسورة |
+| Reduce Motion (`?motion=reduce`) | ✅ الافتتاحية تتخطى · CSS 0.01ms · الحقل على وضع on-demand |
+| Console errors | ✅ 0 على الصفحات المفحوصة |
+| فحص الأسرار في الحزمة | ✅ 0 توكن · 0 رابط Telegram API |
 
-## 2. Type checking · Unit tests · Build
+## 2. الأوامر الحقيقية
 
 ```
 $ npm run typecheck  →  tsc --noEmit                              (exit 0)
 $ npm test           →  Test Files  2 passed (2)
                         Tests       10 passed (10)               (exit 0)
-$ npm run build      →  tsc --noEmit && vite build                (exit 0, built in 594ms)
-$ Copy-Item dist\index.html dist\404.html -Force                  (متطابقان)
+$ npm run build      →  tsc --noEmit && vite build                (exit 0)
 ```
 
-| الملف | التغطية |
-| --- | --- |
-| `src/data/projects.test.ts` | تفرد الـslugs · الحقول ثنائية اللغة · روابط https · مسارات الصور · getProject/neighbours · السنة |
-| `src/lib/i18n.test.ts` | pick بلغتين · النصوص غير فارغة · تغطية التصنيفات |
-
-### مخرجات البناء النهائي
+### أحجام الحزمة النهائية (آخر بناء)
 
 | المخرج | الحجم | gzip |
 | --- | --- | --- |
-| `dist/index.html` (و`404.html`) | 2.70 kB (2,708 bytes) | 0.96 kB |
-| `dist/assets/index-Dq7Hvscp.css` | 63.74 kB (63,743 bytes) | 12.18 kB |
-| `dist/assets/index-D4MSCvAZ.js` (main) | 444.30 kB (444,301 bytes) | 143.32 kB |
-| `rolldown-runtime-Dl_DZoUm.js` | 590 bytes | 0.35 kB |
-| `measure-Bb_VoXvK.js` | 2,833 bytes | 1.27 kB |
-| `drag-measure-BXI2Qt5j.js` | 14,813 bytes | 5.23 kB |
-| `layout-fetched-BZLqYKPD.js` | 36,827 bytes | 11.71 kB |
+| `dist/index.html` (و`404.html`) | 2.73 kB | 0.99 kB |
+| `dist/assets/index-*.css` | 69.07 kB | 13.17 kB |
+| `dist/assets/index-*.js` (shell) | 442.35 kB | 142.73 kB |
+| `dist/assets/ApertureScene-*.js` (lazy 3D) | 985.36 kB | 264.78 kB |
+| `rolldown-runtime` · `measure` · `drag-measure` · `layout-fetched` | 590 · 2,833 · 14,813 · 36,827 bytes | — |
 
-## 3. الهوية المنفّذة — Instrument
+- الـ3D chunk داخل الميزانية (≤300KB gzip) عبر `React.lazy`.
+- الـshell 142.73KB gzip مقابل هدف 140KB (+2%) — React/Router/Motion/Lucide/React Icons/البيانات؛ موثّق بدل التضحية بالجودة.
 
-- المفهوم: جهاز إشارة داكن؛ الحقل (Canvas) جزء من التفاعل مش خلفية متحركة.
-- الصفحة الرئيسية: `Instrument` = ماستهد `FZA3HA` بعرض الصفحة + حقل إشارة + تليمتري + مقياس ترددات (بدون Hero أو Navbar تقليدي أو كروت مشاريع).
-- المحطات: 4 مشاريع + قناة تواصل؛ لكل محطة توقيع إشارة مجرد مختلف (`src/lib/signal.ts`).
-- قراءة المحطة: بيانات مؤكدة فقط (نوع/سنة/حالة/وصف/وسوم) + زر دراسة الحالة، أو قنوات التواصل الحقيقية.
-- التليمتري (FREQ/PHASE/AMP + البارات) مشتقة من نفس حالة محرك الإشارة.
-- 4 Case Studies ببيئات داكنة متدرجة + `GenericCase` fallback.
-- اللوجو الرسمي كما هو (`object-fit: contain`) في الجهاز والـNav والفوتر والـIntro و404.
+## 3. الهوية المنفّذة
 
-### الألوان (المصدر `src/styles/tokens.css`)
+- **APERTURE**: 6 محطات، حلقة مادية ثابتة، عوالم بمواد مختلفة، انتقالات iris، فهرس هو التنقل، بدون Navbar تقليدي أو كروت مشاريع.
+- **التايبوغرافي**: Fraunces (لاتيني Display) · Amiri (عربي Display) · IBM Plex Sans Arabic (نص) · IBM Plex Mono (تقني) — بعد مقارنة 5 تركيبات مرندرة فعلًا.
+- **اللوحة**: `--ink #060707` · `--chalk #ece6d8` · `--beacon #ff4d2e` · أسطح داكنة متعددة لكل عالم.
+- **العوالم**: skyV (كروم) · Dental (بورسلين) · Wedding (حرير) · Imsakiyah (زمردي/هلال) · Operator (فراغ هادئ) · Transmission (إشارة).
+- **الشعار الرسمي** كما هو في الـIntro والنافبار والفوتر والـ404.
 
-| المجموعة | القيم |
-| --- | --- |
-| الأسطح | `--void #050706` · `--ink #070a09` · `--ink-2 #0c110f` · `--ink-3 #121915` · `--ink-4 #1b231e` · `--paper #050706` |
-| النص | `--chalk #e8e4d8` · `--chalk-soft #c3c0b3` · `--muted #8f978e` · `--dim #838b82` |
-| الإشارة (واحدة) | `--beacon #ff5c33` · hover `#ff7a57` · deep `#a6361a` · نص فوقها `#140a06` |
-| دلالي | `--danger #ff7a66` |
-| شيت Dental المدخّن | `--sheet #12150f` · `--sheet-2 #181c14` · `--sheet-3 #0d100a` · `--sheet-ink #e8e4d8` · `--sheet-text #c9c6b9` · `--sheet-muted #a3a798` · `--sheet-dim #8d9283` · `--sheet-beacon #ff6a44` |
-
-- Dark-first فقط: كل الخلفيات داكنة، والشيت الفاتح القديم اتحوّل لسطح داكن مدخّن.
-- إشارة واحدة: `projectStyle.ts` = `projectFrame` فقط.
-
-### الخطوط
-
-| الدور | الخط |
-| --- | --- |
-| Latin Display | **Space Grotesk** |
-| Arabic Display | **Reem Kufi** (fallback داخل `--font-display`) |
-| Body | **IBM Plex Sans Arabic** |
-| Labels / Meta / Code | **IBM Plex Mono** |
-
-- تمت المقارنة بعيّنات مرندرة فعلًا لعربي وإنجليزي قبل الاختيار (5 تركيبات مختلفة).
-
-### محرك الإشارة
-
-- `src/lib/signalEngine.ts`: شبكة على أسطوانة في 3D، إسقاط منظوري، تجميع الخطوط في 4 حزم عمق + مسار الجمرة، تلاشي فسفوري، تتبّع المؤشر، توقف عند `prefers-reduced-motion` أو تبويب مخفي، وتنظيف كامل للـRAF والـlisteners.
-- `SignalField.tsx`: غلاف React رفيع (mount/destroy + setStation).
-- `signal.ts`: التوقيعات (amp/freq/twist/speed/radius/ember) — بصرية مجردة، ليست ادعاءً عن المشروع.
-
-## 4. الأمان
+## 4. الوظائف والتفاعل (DOM)
 
 | الفحص | النتيجة |
 | --- | --- |
-| `src/data/telegram.ts` (التوكن المكشوف) | ✅ اتحذف بالكامل |
-| `deliverDirect` / `api.telegram.org/bot<token>` في كود الواجهة | ✅ اتحذف |
-| `VITE_TG_BOT_TOKEN` / `VITE_TG_CHAT_ID` | ✅ اتحذفوا من الكود و`.env.example` و`vite-env.d.ts`
-| Worker سيرفر | ✅ `infra/telegram-worker/` (التوكن Secret عبر `wrangler secret put`) |
-| فحص الأسرار في `src/` | ✅ 0 تطابق لتوكن/شات |
-| فحص الأسرار في `dist/` | ✅ 0 تطابق (ولا حتى رابط API)
-| التوكن في تاريخ Git | ⚠️ موجود من كوميتات سابقة — **لازم Revoke/تدوير من BotFather** (مفيش API لإبطاله)
+| كيبورد `4` → Imsakiyah · `6` → Transmission · `←/→` → تنقل · `1–4` | ✅ المحطة والـreadout والفهرس يتحدثون معًا |
+| ضغط شريحة في الفهرس | ✅ المحطة تتغير (`aria-pressed=true`) |
+| زر «التفاصيل» على الموبايل | ✅ Bottom Sheet يفتح ويتقفل (handle/Esc) |
+| السحب الأفقي (Swipe) | ✅ منطق pointer مفحوص (≥56px) |
+| تبديل اللغة | ✅ `lang/dir` والكل النصوص والفهرس والدوسيه |
+| روابط التواصل | ✅ الإيميل والتلجرام وGitHub وInstagram الحقيقية |
+| Case pages + Prev/Next + 404 | ✅ المسارات تعمل AR/EN |
 
-- الفورم دلوقتي: Worker (`VITE_TG_ENDPOINT`) لو موجود، وإلا `mailto` — بدون أي سر في الواجهة.
-- الرسالة عبر الـWorker: نص عادي بدون `parse_mode` + honeypot + حدود 80/120/2000.
+## 5. الاستجابة والموبايل
 
-## 5. QA في المتصفح
+11 مسارًا × 3 عروض (320/375/430):
+- صفر overflow أفقي وصفر عناصر متجاوزة.
+- أهداف اللمس كلها ≥ 44×44 (بعد رفع `.world-panel__handle` إلى 44).
+- أصغر نص ≈ 9.6px (بعد رفع `station-index__no` و`world-head__material`).
+- الديل أفقي قابل للتمرير على الموبايل، والبانل Bottom Sheet، وعنوان المحطة ظاهر دائمًا.
 
-### 5.1 Desktop (viewport 1000×700 في الجلسة الحالية)
+## 6. Reduced Motion
 
-- الرئيسية AR/EN: شريط الحالة، الماستهد، التليمتري، المقياس، الفوتر — لقطات فعلية.
-- اختيار محطة بضغطة حقيقية على زر المقياس `02 ONE DENTAL LABORATORY` → القراءة اتغيرت لبيانات المشروع، `LOCKED` في التليمتري، الزر `aria-pressed="true"`، ورابط دراسة الحالة `/FZA3HA-Portfolio/projects/one-dental-lab` صحيح.
-- كل الـ4 Case Studies + 404: بالهوية الجديدة بدون كسر.
-- Console errors = 0.
+- `?motion=reduce` يضبط `html[data-motion='reduce']` (نفس قواعد إعداد النظام في CSS).
+- الافتتاحية لا تظهر، ومدة الحركة المحسوبة `1e-05s`.
+- `frameloop="demand"` في R3F عند تقليل الحركة، والـCanvas يتوقف عن إعادة الرسم.
+- مقارنة بكسلات WebGL غير حاسمة (buffer بدون `preserveDrawingBuffer`) — موثّق.
 
-### 5.2 Mobile (iframe harness مؤقت بعرض 320/360/375/390/430 ثم حُذف)
+## 7. Lighthouse
 
-| الصفحة @ العرض | overflow | offenders | أهداف < 44 | نص < 9.5px | صور مكسورة |
-| --- | --- | --- | --- | --- | --- |
-| `/` @320 / @375 / @430 | 0 | 0 | 0 | 0 | 0 |
-| `/en` @320 / @430 | 0 | 0 | 0 | 0 | 0 |
-| `/projects/skyv` @320 | 0 | 0 | 0 | 0 | 0 |
-| `/projects/one-dental-lab` @375 | 0 | 0 | 0 | 0 | 0 |
-| `/projects/wedding-invitation` @375 | 0 | 0 | 0 | 0 | 0 |
-| `/projects/imsakiyah` @320 | 0 | 0 | 0 | 0 | 0 |
-| `/projects/unknown` @320 | 0 | 0 | 0 | 0 | 0 |
+| الصفحة | Access | Best Practices | SEO |
+| --- | --- | --- | --- |
+| الرئيسية AR · EN | 100 | 100 | 100 |
+| skyV · Dental · Wedding · Imsakiyah | 100 | 100 | 100 |
+| 404 | 100 | 100 | 100 |
 
-- منيو الموبايل (375) اتفتح بضغطة: `aria-expanded="true"`، 4 روابط (333×77) بأرقام المحطات، بدون overflow، ويتقفل بـEsc.
-- التليمتري والمقياس على الموبايل: بدون كسر، والمقياس أفقي قابل للتمرير.
+- المشاكل اللي اترصدت واتصلحت: `.case-kicker` كان بـ`--faint` (تباين 3.5–3.79) → `--dim`.
 
-### 5.3 Reduced Motion (فعلي)
+## 8. حدود الاختبار
 
-- الرابط `?motion=reduce` بيضبط `html[data-motion='reduce']` (نفس قواعد إعداد النظام في CSS).
-- computed animation/transition duration = `1e-05s` (0.01ms).
-- الـIntro لا يظهر (`intro: false`، الجلسة مسجلة).
-- بعد استقرار الصفحة: بصمات بكسلات الكانفاس متطابقة عبر 1.2 ثانية لكلا الكانفاسين (`changed: [false, false]`) → لا يوجد continuous animation.
-- من غير الـoverride: الحقل بيتحرك ويتفاعل مع المؤشر.
+- **التحقق البصري الفعلي محدود**: متصفح الأتمتة أظهر إسقاطًا لبعض طبقات النص في مناطق معينة (حتى لعناصر عادية بألوان واضحة)، وده مش قابل للتكرار بثبات. تم الاعتماد على قياسات DOM، عناصر مفردة، وLighthouse. **يلزم مراجعة بشرية على متصفح عادي.**
+- **أجهزة موبايل حقيقية**: الاختبار عبر iframe بعروض 320–430 على نفس المتصفح.
+- **Screen reader فعلي (NVDA/VoiceOver)**: لم يُنفّذ.
+- **Hover/tilt**: مغطّى بمراجعة CSS وليس بلقطة تفاعلية.
+- **درجة Lighthouse Performance**: غير متاحة من الأداة المستخدمة.
+- **3D**: العمق عبر three.js/R3F + shaders فعلية؛ لم يُستخدم WebGL متقدم (compute/raymarching ثقيل) للحفاظ على الموبايل.
+- **بيانات ناقصة** (Challenges وغيرها) لسه Pending حسب `PENDING_INFORMATION.md`.
+- **دومين مخصص**: غير موجود.
 
-## 6. Lighthouse
+## 9. الأمان
 
-| الصفحة | Accessibility | Best Practices | SEO | Failures |
-| --- | --- | --- | --- | --- |
-| الرئيسية AR | **100** | **100** | **100** | [] |
-| الرئيسية EN | **100** | **100** | **100** | [] |
-| skyV | **100** | **100** | **100** | [] |
-| ONE DENTAL LABORATORY | **100** | **100** | **100** | [] |
-| Wedding Invitation | **100** | **100** | **100** | [] |
-| FZA3HA Imsakiyah | **100** | **100** | **100** | [] |
-| 404 | **100** | **100** | **100** | [] |
-
-> أداة Lighthouse المتاحة أعادت الفئات الثلاث فقط (Accessibility / Best Practices / SEO) ولم تُرجع درجة Performance.
-
-## 7. الأداء
-
-- بدون مكتبات 3D/WebGL: الحزمة الرئيسية 444.30 kB (gzip 143.32 kB) — تشمل React/Router/Motion/Lucide/React Icons.
-- محرك الإشارة بيتوقف عند إخفاء التبويب، ويحدّ DPR عند 1.75، ويقلل عدد النقاط على الموبايل، ويجمع الخطوط في دفعات بدل آلاف الرسمات المنفصلة.
-- الـTransition بين المحطات easing بسيط بدون إعادة إنشاء المحرك.
-- `prefers-reduced-motion` بيتوقف فورًا بدون RAF.
-
-## 8. النشر
-
-- الريبو: `https://github.com/FZA3HA/FZA3HA-Portfolio` (public).
-- GitHub Actions (`.github/workflows/deploy.yml`): `npm ci` → `npm test` → `npm run build` → `cp dist/index.html dist/404.html` → deploy-pages.
-- الموقع: **https://fza3ha.github.io/FZA3HA-Portfolio/**
-- ملاحظة: GitHub Pages يرجّع HTTP 404 للوثيقة على المسارات الداخلية مع محتوى التطبيق (SPA fallback عبر `404.html`) — سلوك المنصة المتوقع، والصفحة تفتح وتعمل.
-
-## 9. حدود الاختبار (Known limitations)
-
-- **الديدكتوب** اتراجع على 1000×700 في الجلسة الحالية + قياسات DOM بعروض 1024/1440؛ مش على شاشة 4K فعلية.
-- **أجهزة موبايل حقيقية:** الاختبار عبر iframe بعروض 320–430 على نفس المتصفح.
-- **Screen reader فعلي** (NVDA/VoiceOver): لم يُنفّذ؛ التقييم عبر Lighthouse + focus-visible + قياسات DOM.
-- **Social preview** على WhatsApp/Telegram الفعلي: لم يُختبر (يحتاج دومين نهائي).
-- **إرسال رسالة تليجرام حقيقية:** لم تُرسل رسالة اختبار في هذه الجولة.
-- **تدوير التوكن القديم:** لازم صاحب البوت يعمله من BotFather؛ مفيش API.
-- **Lighthouse Performance score:** غير متاح من الأداة.
-- بيانات المحتوى الناقصة (Challenges وغيرها) لسه Pending حسب `PENDING_INFORMATION.md`.
-- **دومين مخصص:** غير موجود حاليًا.
+- `src/data/telegram.ts` (التوكن المكشوف) **اتحذف**؛ لا يوجد أي Token في الكود أو `VITE_` أو الحزمة.
+- الفورم: Worker اختياري (`VITE_TG_ENDPOINT`) أو `mailto` — الـWorker الجاهز في `infra/telegram-worker/` يحمل التوكن كـSecret على السيرفر.
+- **التوكن القديم لسه في تاريخ Git والحزمة المنشورة سابقًا** → لازم Revoke/تدوير من BotFather (مالك البوت) قبل أي نشر جديد.

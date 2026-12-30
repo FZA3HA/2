@@ -13,7 +13,7 @@ export function Clock({ className = 'nav-clock mono' }: { className?: string }) 
 
   const hours24 = now.getHours();
   const hours = hours24 % 12 || 12;
-  const label = `${pad(hours)}:${pad(now.getMinutes())}:${pad(now.getSeconds())} ${hours24 < 12 ? 'AM' : 'PM'}`;
+  const label = `${hours}:${pad(now.getMinutes())}:${pad(now.getSeconds())} ${hours24 < 12 ? 'AM' : 'PM'}`;
 
   return (
     <span className={className} aria-hidden="true">

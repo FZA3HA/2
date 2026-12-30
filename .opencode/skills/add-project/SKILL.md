@@ -7,7 +7,7 @@ description: دليل تشغيل OpenCode لإضافة مشروع جديد (Webs
 
 - المشروع: `D:\Projects\FZA3HA-Portfolio` (React 19 + TypeScript + Vite 8، Static، بدون Backend).
 - الدليل البشري المطابق: `docs/ADD_PROJECT.md`.
-- هوية الموقع: **Instrument** (راجع `.opencode/skills/fza3ha-portfolio/SKILL.md` و`docs/DESIGN_SYSTEM.md`).
+- هوية الموقع: **APERTURE** (راجع `.opencode/skills/fza3ha-portfolio/SKILL.md` و`docs/DESIGN_SYSTEM.md`).
 
 ## 0. قواعد ثابتة — ممنوع كسرها
 
@@ -19,7 +19,7 @@ description: دليل تشغيل OpenCode لإضافة مشروع جديد (Webs
 6. **ممنوع أي كتابة على `C:`** — أي ملفات/سكرينشوتات مؤقتة في `D:\Temp`.
 7. **ممنوع وضع توكنات أو مفاتيح** في أي ملف جديد بالمشروع أو في التقارير — وممنوع طباعة أي Token أو كشفه.
 8. لو معلومة مش موجودة أو مش قادر تتحقق منها: **اسأل المستخدم** أو سيبها Pending — متكمّلش من دماغك.
-9. التزم بالهوية: خلفيات فحمية دافئة `--ink #070a09` + عظمي `--chalk #e8e4d8` + **إشارة قرمزية واحدة `--beacon #ff5c33`** لكل الموقع وكل الـCase Studies. **ممنوع** accent لكل مشروع/قسم، وممنوع ألوان/جراديانت/توهجات جديدة أو أصفر ليموني/نيون.
+9. التزم بالهوية: خلفيات فحمية دافئة `--ink #060707` + عظمي `--chalk #ece6d8` + **إشارة قرمزية واحدة `--beacon #ff4d2e`** لكل الموقع وكل الـCase Studies. **ممنوع** accent لكل مشروع/قسم، وممنوع ألوان/جراديانت/توهجات جديدة أو أصفر ليموني/نيون.
 10. أي تعديل UI لازم يمر بـ: `npm run typecheck` → `npm test` → `npm run build` (ثم `Copy-Item dist\index.html dist\404.html -Force`) + فحص متصفح AR/EN + Console + Responsive (320–430 موبايل + ديسكتوب) + أهداف لمس ≥ 44×44.
 
 > تشغيل Node/npm على الجهاز ده: `$env:PATH = "D:\Tools\node;$env:PATH"` قبل أي أمر.

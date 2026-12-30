@@ -47,7 +47,7 @@ function ProjectFrame({ project }: { project: Project }) {
               <i />
               <i />
             </span>
-            <span className="frame__title">FZA3HA Imsakiyah</span>
+            <span className="frame__title">Imsakiyah</span>
           </div>
           <div className="frame__screen">
             <img src={asset(front)} alt="" loading="lazy" width={640} height={400} />

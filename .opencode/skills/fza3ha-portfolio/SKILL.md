@@ -1,6 +1,6 @@
 ---
 name: fza3ha-portfolio
-description: Project rules for FZA3HA Portfolio 2.0 (D:\Projects\FZA3HA-Portfolio). Use for any task touching this project — code, design, content, tests, docs or deployment. Covers the brand identity (Instrument — single copper signal), design standards, code rules, task workflow, testing requirements, acceptance criteria and reporting format.
+description: Project rules for FZA3HA Portfolio 2.0 (D:\Projects\FZA3HA-Portfolio). Use for any task touching this project — code, design, content, tests, docs or deployment. Covers the brand identity (APERTURE — single copper signal), design standards, code rules, task workflow, testing requirements, acceptance criteria and reporting format.
 ---
 
 # FZA3HA Portfolio 2.0 — Project Skill
@@ -14,24 +14,25 @@ description: Project rules for FZA3HA Portfolio 2.0 (D:\Projects\FZA3HA-Portfoli
 
 بناء هوية رقمية احترافية تعرض FZA3HA ومشاريعه وطريقة تفكيره، وتساعده على جذب العملاء والفرص. الموقع مستقل تمامًا عن الموقع القديم `E:\مواقع\1212` الذي **لا يُعدّل ولا يُنقل ولا يُحذف منه أي شيء** (قراءة فقط).
 
-## 2. الهوية البصرية (ثابتة — Instrument)
+## 2. الهوية البصرية (ثابتة — APERTURE)
 
 - الاسم: FZA3HA · المسمى: SOFTWARE ENGINEER.
-- Style: **Instrument** — محطة إشارة في حقل ليلي · Architectural / Editorial / Technical · Dark only.
+- Style: **APERTURE** — العلامة كفتحة عدسة على عوالم المشاريع · سينمائي / تحريري / تقني · Dark-first دائمًا.
 - الألوان الأساسية (`src/styles/tokens.css` هو المصدر الوحيد):
-  - خلفيات الفحم الداكنة: `--void #070806` · `--ink #070a09` · `--ink-2 #0c110f` · `--ink-3 #121915` · `--ink-4 #1b231e` · `--paper #050706`.
-  - نصوص عظمية/طبشورية: `--chalk #e8e4d8` · `--chalk-soft #c3c0b3` · `--muted #8f978e` · `--dim #838b82`.
-  - **إشارة واحدة فقط (قرمزي محروق):** `--beacon #ff5c33` · hover `--beacon-hover #ff7a57` · deep `--beacon-deep #a6361a` · نص فوقها `--beacon-ink #140a06`.
+  - الأسطح: `--void`/`--ink #060707` · `--ink-2 #0a0b0b` · `--ink-3 #111413` · `--ink-4 #1a1e1c` · `--paper #040505`.
+  - النص: `--chalk #ece6d8` · `--chalk-soft #cfc9ba` · `--muted #a9a496` · `--dim #8a8579` · `--faint #6f6b60` (زخرفي كبير فقط).
+  - **إشارة واحدة فقط:** `--beacon #ff4d2e` · hover `#ff6a4f` · deep `#a32c18` · نص فوقها `--beacon-ink #140a06`.
   - `--danger #ff7a66` — للحالات الوظيفية (خطأ) فقط.
   - قنوات الشفافية: `--ink-rgb`, `--chalk-rgb`, `--beacon-rgb`, `--beacon-deep-rgb`.
-  - شيت Dental داكن مدخّن (ONE DENTAL LAB فقط): `--sheet #12150f` · `--sheet-2 #181c14` · `--sheet-3 #0d100a` · `--sheet-ink #e8e4d8` · `--sheet-text #c3c0b3` · `--sheet-muted #a3a798` · `--sheet-dim #8d9283` · `--sheet-beacon #ff6a44`.
-- **إشارة واحدة لكل الموقع وكل الـCase Studies:** ممنوع accent لكل مشروع أو قسم، وممنوع أصفر ليموني/نيون أو بنفسجي/وردي AI-style، وممنوع gradients/توهجات مبالغة. التمييز بين المشاريع بالتايبوغرافي والتكوين والفريم فقط.
+  - دوسيه Dental داكن (ONE DENTAL LAB فقط): `--sheet #0d100c` · `--sheet-2 #141812` · `--sheet-3 #090b08` · `--sheet-beacon #ff6a44`.
+  - عوالم المشاريع عبر `--world-accent`/`--world-glow`/`--world-surface` (inline في `Experience` حسب `src/lib/worlds.ts`).
+- **إشارة واحدة لكل الموقع:** ممنوع accent لكل مشروع أو قسم، وممنوع ليموني/نيون أو بنفسجي/وردي AI-style، وممنوع gradients/توهجات مبالغة. العوالم تتميز بالمادة والتكوين والحركة.
 - الأيقونات: **أيقونات البراند الرسمية** من `react-icons/fa6` عبر `src/components/SocialIcon.tsx` (GitHub · Instagram · LinkedIn · X · YouTube · Telegram · WhatsApp · Envelope + fallback `FaLink`). Lucide للأيقونات الوظيفية العامة فقط.
-- الخطوط: **Space Grotesk** (Latin display) · **Reem Kufi** (Arabic display عبر fallback) · **IBM Plex Sans Arabic** (body) · **IBM Plex Mono** (ليبلات/فهرس/ميتا).
+- الخطوط: **Fraunces** (Latin display) · **Amiri** (Arabic display عبر fallback) · **IBM Plex Sans Arabic** (body) · **IBM Plex Mono** (ليبلات/فهرس/ميتا).
 - اللوجو الرسمي `public/logo/emblem.webp` — **لا تتغيّر هويته** (ممنوع إعادة رسم/قص/تمطيط/إعادة تلوين). يُعرض `object-fit: contain` مع مساحة حماية.
-- `favicon.svg` (خلفية `#070a09` + ring `#1b231e`) و`monogram.svg` (ring `#1b231e`/`#121915`) — شكل المونوجرام الفضي محفوظ، للفافيكون والـplaceholder فقط.
-- `og.jpg` 1200×630 بالهوية الحالية، و`theme-color` في `index.html` = `#070a09`.
-- الخلفية داكنة دائمًا (Dark mode فقط) + حقل غبار إجرائي Canvas 2D وشبكة خطوط معمارية.
+- `favicon.svg`/`monogram.svg` بهوية APERTURE — شكل المونوجرام الفضي محفوظ، للفافيكون والـplaceholder فقط.
+- `og.jpg` 1200×630 بالهوية الحالية، و`theme-color` في `index.html` = `#060707`.
+- Dark-first دائمًا: كل البيئات داكنة (فحم/أوبسيديان/أزرق ليلي/أخضر داكن/عنابي/برونزي مدخّن) + مشاهد 3D بـReact Three Fiber وشيدرز GLSL.
 - حدود رفيعة 1px وزوايا شبه حادة (`--r-sm 3px`) — بدون زجاج/blur أو كروت مدوّرة متكررة.
 - **مفيش Custom Cursor** — المؤشر الأصلي فقط.
 - **قسم الرحلة محذوف نهائيًا** ولا يوجد قسم بديل يحكيه.
@@ -46,7 +47,7 @@ description: Project rules for FZA3HA Portfolio 2.0 (D:\Projects\FZA3HA-Portfoli
 - Accessibility: تباين AA، labels، alt وصفي، skip link، **أهداف لمس ≥ 44×44px** على الموبايل، حد أدنى للنصوص المقروءة (الميكرو-ليبلز المونو ≥ ~10px).
 - العربي افتراضي، الإنجليزي عبر `/en`.
 - كل مشروع له تصميم Case Study مستقل يناسب طبيعته (skyV / Dental / Wedding / Imsakiyah) + `GenericCase` fallback لأي مشروع جديد — كلها بنفس الإشارة القرمزية الواحدة.
-- أقسام الرئيسية بالترتيب: Instrument (الجهاز) · 01 نبذة · 02 أعمال · 03 خبرات · 04 تواصل + Footer.
+- أقسام الرئيسية بالترتيب: APERTURE (الجهاز) · 01 نبذة · 02 أعمال · 03 خبرات · 04 تواصل + Footer.
 
 ## 4. قواعد الكود
 
